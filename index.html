@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Pasadita | Recorridos Turísticos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Colores de marca - La Pasadita */
+      --pasadita-rosa: #E52482;
+      --pasadita-verde: #109A56;
+      --pasadita-naranja: #F38328;
+      --pasadita-turquesa: #2B9E9A;
+      --pasadita-morado: #844286;
+
+      /* Neutros y lectura */
+      --bg-page: #FFFDF9;
+      --bg-card: #FFFFFF;
+      --bg-tint-rosa: #FDF3F8;
+      --bg-tint-verde: #F3FAF6;
+      --text-main: #242024;
+      --text-muted: #5C565D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra decorativa superior con los tonos de marca */
+    .color-ribbon {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--pasadita-rosa) 0%,
+        var(--pasadita-rosa) 35%,
+        var(--pasadita-naranja) 35%,
+        var(--pasadita-naranja) 55%,
+        var(--pasadita-verde) 55%,
+        var(--pasadita-verde) 78%,
+        var(--pasadita-turquesa) 78%,
+        var(--pasadita-turquesa) 90%,
+        var(--pasadita-morado) 90%,
+        var(--pasadita-morado) 100%
+      );
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1.25rem 1.5rem;
+      background: radial-gradient(circle at top, var(--bg-tint-rosa) 0%, var(--bg-page) 75%);
+    }
+
+    .logo-wrapper {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--pasadita-rosa);
+      box-shadow: 0 8px 20px rgba(229, 36, 130, 0.16);
+      background-color: var(--pasadita-rosa);
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--pasadita-rosa);
+      letter-spacing: -0.02em;
+    }
+
+    .pillars {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--pasadita-verde);
+      text-transform: uppercase;
+    }
+
+    .pillars span.dot {
+      color: var(--pasadita-naranja);
+    }
+
+    .subtitle {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Contenedor principal: ambos recorridos lado a lado */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tour-section {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 1.15rem;
+      box-shadow: 0 10px 28px rgba(36, 32, 36, 0.06);
+      border: 1px solid rgba(229, 36, 130, 0.12);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.15rem 0.25rem 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .badge-rosa {
+      background-color: var(--bg-tint-rosa);
+      color: var(--pasadita-rosa);
+    }
+
+    .badge-verde {
+      background-color: var(--bg-tint-verde);
+      color: var(--pasadita-verde);
+    }
+
+    .zoom-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .media-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .media-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--pasadita-morado);
+      padding-left: 0.15rem;
+    }
+
+    .tour-image-btn {
+      display: block;
+      width: 100%;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: zoom-in;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(36, 32, 36, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tour-image-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(36, 32, 36, 0.1);
+    }
+
+    .tour-image-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Detalles informativos de cada recorrido */
+    .tour-info {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(36, 32, 36, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .info-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .info-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 10px;
+      background-color: var(--bg-page);
+      border: 1px solid rgba(36, 32, 36, 0.09);
+      color: var(--text-main);
+    }
+
+    .info-pill.price-main {
+      background-color: var(--bg-tint-rosa);
+      border-color: rgba(229, 36, 130, 0.22);
+      color: var(--pasadita-rosa);
+      font-weight: 700;
+    }
+
+    .info-pill.price-verde {
+      background-color: var(--bg-tint-verde);
+      border-color: rgba(16, 154, 86, 0.22);
+      color: var(--pasadita-verde);
+      font-weight: 700;
+    }
+
+    .info-pill.discount {
+      background-color: #FFF6EE;
+      border-color: rgba(243, 131, 40, 0.28);
+      color: #C8610B;
+    }
+
+    .info-pill.pet {
+      background-color: #EEF9F8;
+      border-color: rgba(43, 158, 154, 0.28);
+      color: var(--pasadita-turquesa);
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .info-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .info-list li::before {
+      content: "★";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--pasadita-naranja);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .info-list strong {
+      color: var(--pasadita-morado);
+      font-weight: 600;
+    }
+
+    /* Footer y Redes Sociales */
+    footer {
+      text-align: center;
+      padding: 1.75rem 1.25rem 2.25rem;
+      border-top: 1px solid rgba(36, 32, 36, 0.08);
+      background-color: #FFFFFF;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .social-section {
+      max-width: 680px;
+      margin: 0 auto 1.35rem;
+    }
+
+    .social-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pasadita-morado);
+      margin-bottom: 0.85rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(36, 32, 36, 0.1);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn-facebook {
+      background-color: #EEF4FF;
+      color: #1877F2;
+      border-color: rgba(24, 119, 242, 0.22);
+    }
+
+    .btn-instagram {
+      background-color: var(--bg-tint-rosa);
+      color: var(--pasadita-rosa);
+      border-color: rgba(229, 36, 130, 0.22);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--bg-tint-verde);
+      color: var(--pasadita-verde);
+      border-color: rgba(16, 154, 86, 0.22);
+    }
+
+    .btn-phone {
+      background-color: #FFF6EE;
+      color: #C8610B;
+      border-color: rgba(243, 131, 40, 0.28);
+    }
+
+    footer strong {
+      color: var(--pasadita-morado);
+      font-weight: 600;
+    }
+
+    .address {
+      margin-top: 0.3rem;
+      font-size: 0.82rem;
+      color: var(--pasadita-turquesa);
+      font-weight: 600;
+    }
+
+    /* Visor de pantalla completa (Lightbox) al tocar una imagen */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 24, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--pasadita-rosa);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="color-ribbon"></div>
+
+  <header>
+    <div class="logo-wrapper">
+      <img src="Pasadita.jpg" alt="Logotipo La Pasadita Atlixco">
+    </div>
+    <h1>La Pasadita</h1>
+    <div class="pillars">
+      <span>Recorridos</span>
+      <span class="dot">★</span>
+      <span>Artesanías</span>
+      <span class="dot">★</span>
+      <span>Mojigangas</span>
+    </div>
+    <p class="subtitle">Consulta nuestras rutas turísticas y sus mapas de referencia en Atlixco.</p>
+  </header>
+
+  <main>
+    <!-- Recorrido Atlixco + Mapa -->
+    <section class="tour-section">
+      <div class="section-header">
+        <span class="badge badge-rosa">Recorrido Atlixco</span>
+        <span class="zoom-hint">Toca una imagen para ampliar</span>
+      </div>
+      <div class="media-grid">
+        <div class="media-item">
+          <span class="media-label">Puntos del recorrido</span>
+          <button class="tour-image-btn" type="button" onclick="openLightbox('RecorridoAtlixco.jpeg', 'Puntos del Recorrido Atlixco')">
+            <img src="RecorridoAtlixco.jpeg" alt="Puntos del Recorrido Atlixco" loading="eager">
+          </button>
+        </div>
+        <div class="media-item">
+          <span class="media-label">Mapa de referencia</span>
+          <button class="tour-image-btn" type="button" onclick="openLightbox('RecorridoJardin.png', 'Mapa de referencia del Recorrido Atlixco')">
+            <img src="RecorridoJardin.png" alt="Mapa de referencia del Recorrido Atlixco" loading="eager">
+          </button>
+        </div>
+      </div>
+
+      <div class="tour-info">
+        <div class="info-highlights">
+          <span class="info-pill price-main">$220 (entrada al jardín incluida)</span>
+          <span class="info-pill discount">$180 con INAPAM</span>
+          <span class="info-pill">⏱️ 2:00 hrs aprox.</span>
+          <span class="info-pill">Salidas inmediatas · Diario 10:00 a.m. – 6:00 p.m.</span>
+        </div>
+        <ul class="info-list">
+          <li><strong>Jardín Mágico:</strong> recorre esta zona con 5 figuras, orquídeas, laberinto de bambú y vivero ahí mismo (entrada incluida).</li>
+          <li><strong>Cerro de San Miguel:</strong> visita el cerro y sus tres plataformas de cristal.</li>
+          <li><strong>Mirador de cristal:</strong> disfruta una excelente vista panorámica del valle de Atlixco.</li>
+          <li><strong>Escaleras Anchas:</strong> admira el colorido mural danzante.</li>
+          <li><strong>Cierre de sabores:</strong> degustación de productos típicos en la Tienda de Artesanías La Pasadita.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Recorrido OVNI + Mapa -->
+    <section class="tour-section">
+      <div class="section-header">
+        <span class="badge badge-verde">Ruta OVNI</span>
+        <span class="zoom-hint">Toca una imagen para ampliar</span>
+      </div>
+      <div class="media-grid">
+        <div class="media-item">
+          <span class="media-label">Puntos del recorrido</span>
+          <button class="tour-image-btn" type="button" onclick="openLightbox('recorrido OVNi.jpeg', 'Puntos del Recorrido OVNI')">
+            <img src="recorrido OVNi.jpeg" alt="Puntos del Recorrido OVNI" loading="lazy">
+          </button>
+        </div>
+        <div class="media-item">
+          <span class="media-label">Mapa de referencia</span>
+          <button class="tour-image-btn" type="button" onclick="openLightbox('RutaOVNI.png', 'Mapa de referencia del Recorrido OVNI')">
+            <img src="RutaOVNI.png" alt="Mapa de referencia del Recorrido OVNI" loading="lazy">
+          </button>
+        </div>
+      </div>
+
+      <div class="tour-info">
+        <div class="info-highlights">
+          <span class="info-pill price-verde">$200 por persona</span>
+          <span class="info-pill discount">$180 con INAPAM</span>
+          <span class="info-pill">⏱️ 2:00 – 2:30 hrs aprox.</span>
+          <span class="info-pill pet">🐾 Pet friendly</span>
+        </div>
+        <ul class="info-list">
+          <li><strong>Mirador El OVNI:</strong> conoce este icónico punto panorámico y tómate fotos inolvidables con vista hacia los volcanes.</li>
+          <li><strong>Metepec:</strong> recorre este pintoresco pueblo con encanto histórico y su tradicional reloj monumental.</li>
+          <li><strong>Viveros de Cabrera:</strong> sumérgete entre colores y aromas paseando por la zona de viveros más emblemática de Atlixco.</li>
+          <li><strong>Escalera Ancha:</strong> haz parada en uno de los rincones más fotografiados y llenos de color de la ciudad.</li>
+          <li><strong>Cierre de sabores:</strong> finaliza la ruta con una degustación de productos típicos en la Tienda de Artesanías La Pasadita.</li>
+          <li><strong>Viaja con tu mascota:</strong> recorrido 100% <em>pet friendly</em> para disfrutar la experiencia en compañía de tu mejor amigo.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <!-- Apartado de Redes Sociales y Contacto -->
+    <div class="social-section">
+      <p class="social-title">Síguenos y contáctanos</p>
+      <div class="social-links">
+        <!-- Reemplaza el enlace href con tu página de Facebook -->
+        <a class="social-btn btn-facebook" href="https://www.facebook.com/share/1EDmQNcMw2/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          <span>Facebook</span>
+        </a>
+
+        <!-- Reemplaza el enlace href con tu perfil de Instagram -->
+        <a class="social-btn btn-instagram" href="https://www.instagram.com/pasaditaatlixco?hvrq=dXExdTFmdWVxZHM0" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          <span>Instagram</span>
+        </a>
+
+        <!-- Reemplaza el número después de wa.me/521... con tus 10 dígitos -->
+        <a class="social-btn btn-whatsapp" href="https://wa.me/5212441307051" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <!-- Reemplaza el número después de tel:+52... con tu teléfono de llamadas -->
+        <a class="social-btn btn-phone" href="tel:244 761 5531">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>Llamar</span>
+        </a>
+      </div>
+    </div>
+
+    <p><strong>La Pasadita Atlixco</strong></p>
+    <p class="address">Av. Hidalgo 301-B / 302, Atlixco, Pue.</p>
+  </footer>
+
+  <!-- Visor ampliado -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">Cerrar ✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    function openLightbox(src, altText) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = altText;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
