@@ -184,7 +184,7 @@
 
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 0.75rem;
     }
 
@@ -458,23 +458,17 @@
   </header>
 
   <main>
-    <!-- Recorrido Atlixco + Mapa -->
+    <!-- Recorrido Atlixco -->
     <section class="tour-section">
       <div class="section-header">
         <span class="badge badge-rosa">Recorrido Atlixco</span>
-        <span class="zoom-hint">Toca una imagen para ampliar</span>
+        <span class="zoom-hint">Toca la imagen para ampliar</span>
       </div>
       <div class="media-grid">
         <div class="media-item">
           <span class="media-label">Puntos del recorrido</span>
           <button class="tour-image-btn" type="button" onclick="openLightbox('RecorridoAtlixco.jpeg', 'Puntos del Recorrido Atlixco')">
             <img src="RecorridoAtlixco.jpeg" alt="Puntos del Recorrido Atlixco" loading="eager">
-          </button>
-        </div>
-        <div class="media-item">
-          <span class="media-label">Mapa de referencia</span>
-          <button class="tour-image-btn" type="button" onclick="openLightbox('RecorridoJardin.png', 'Mapa de referencia del Recorrido Atlixco')">
-            <img src="RecorridoJardin.png" alt="Mapa de referencia del Recorrido Atlixco" loading="eager">
           </button>
         </div>
       </div>
@@ -496,23 +490,17 @@
       </div>
     </section>
 
-    <!-- Recorrido OVNI + Mapa -->
+    <!-- Recorrido OVNI -->
     <section class="tour-section">
       <div class="section-header">
         <span class="badge badge-verde">Ruta OVNI</span>
-        <span class="zoom-hint">Toca una imagen para ampliar</span>
+        <span class="zoom-hint">Toca la imagen para ampliar</span>
       </div>
       <div class="media-grid">
         <div class="media-item">
           <span class="media-label">Puntos del recorrido</span>
           <button class="tour-image-btn" type="button" onclick="openLightbox('recorrido OVNi.jpeg', 'Puntos del Recorrido OVNI')">
             <img src="recorrido OVNi.jpeg" alt="Puntos del Recorrido OVNI" loading="lazy">
-          </button>
-        </div>
-        <div class="media-item">
-          <span class="media-label">Mapa de referencia</span>
-          <button class="tour-image-btn" type="button" onclick="openLightbox('RutaOVNI.png', 'Mapa de referencia del Recorrido OVNI')">
-            <img src="RutaOVNI.png" alt="Mapa de referencia del Recorrido OVNI" loading="lazy">
           </button>
         </div>
       </div>
